@@ -77,21 +77,53 @@ function playRound(humanChoice, computerChoice) {
   }
 }
 
-function playGame() {
-  for (let i = 0; i <= 5; ++i) {
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
+// function playGame() {
+//   for (let i = 0; i <= 5; ++i) {
+//     const humanSelection = getHumanChoice();
+//     const computerSelection = getComputerChoice();
 
-    playRound(humanSelection, computerSelection);
-  }
+//     playRound(humanSelection, computerSelection);
+//   }
 
-  if (humanScore > computerScore) {
-    console.log("Congratulations! You have won the game!");
-  } else if (computerScore > humanScore) {
-    console.log("You Lose! Better Luck Next Time!");
-  } else {
-    console.log("Tie! All the Best!");
-  }
-}
+//   if (humanScore > computerScore) {
+//     console.log("Congratulations! You have won the game!");
+//   } else if (computerScore > humanScore) {
+//     console.log("You Lose! Better Luck Next Time!");
+//   } else {
+//     console.log("Tie! All the Best!");
+//   }
+// }
+/*
+Create three buttons, one for each selection. 
+Add an event listener to the buttons that call your playRound function with the correct playerSelection 
+every time a button is clicked. (you can keep the console.logs for this step).
 
-playGame();
+
+*/
+const rockButton = document.querySelector('.rock');
+const paperButton = document.querySelector('.paper');
+const scissorsButton = document.querySelector('.scissors');
+
+rockButton.addEventListener('click', (e) => {
+  console.log(e.target);
+  playerSelection = e.target.textContent;
+  playRound(playerSelection, getComputerChoice());
+  e.preventDefault();
+});
+
+paperButton.addEventListener('click', (e) => {
+  console.log(e.target);
+  playerSelection = e.target.textContent;
+  playRound(playerSelection, getComputerChoice());
+  e.preventDefault();
+});
+
+scissorsButton.addEventListener('click', (e) => {
+  console.log(e.target);
+  playerSelection = e.target.textContent;
+  playRound(playerSelection, getComputerChoice());
+  e.preventDefault();
+});
+// TODO
+
+// Add a div for displaying results and change all of your console.logs into DOM methods.
