@@ -22,59 +22,93 @@ let computerScore = 0;
 function playRound(humanChoice, computerChoice) {
   humanChoice = humanChoice.toLowerCase();
   computerChoice = computerChoice.toLowerCase();
+  const resultDisplay = document.createElement('div');
+  
 
   if (humanChoice == "rock") {
     if (computerChoice == "paper") {
-      console.log(
-        `You lose! ${computerChoice.toUpperCase()} beats ${humanChoice.toUpperCase()}`,
-      );
+      
+      displayResult.textContent = `You lose! ${computerChoice.toUpperCase()} beats ${humanChoice.toUpperCase()}`,
+      
       humanScore -= 1;
       computerScore += 1;
     } else if (computerChoice == "scissors") {
-      console.log(
-        `You win! ${humanChoice.toUpperCase()} beats ${computerChoice.toUpperCase()}`,
-      );
+      
+      displayResult.textContent =  `You win! ${humanChoice.toUpperCase()} beats ${computerChoice.toUpperCase()}`,
+      
 
       humanScore += 1;
       computerScore -= 1;
     } else {
-      console.log(`Its a Tie!`);
+      displayResult.textContent =`Its a Tie!`;
     }
   } else if (humanChoice == "paper") {
     if (computerChoice == "rock") {
-      console.log(
-        `You win! ${humanChoice.toUpperCase()} beats ${computerChoice.toUpperCase()}`,
-      );
+      
+      displayResult.textContent =  `You win! ${humanChoice.toUpperCase()} beats ${computerChoice.toUpperCase()}`,
+      
 
       humanScore += 1;
       computerScore -= 1;
     } else if (computerChoice == "scissors") {
-      console.log(
-        `You lose! ${computerChoice.toUpperCase()} beats ${humanChoice.toUpperCase()}`,
-      );
+      
+      displayResult.textContent =  `You lose! ${computerChoice.toUpperCase()} beats ${humanChoice.toUpperCase()}`;
+      
       humanScore -= 1;
       computerScore += 1;
     } else {
-      console.log(`Its a Tie!`);
+      displayResult.textContent =`Its a Tie!` ;
     }
   } else if (humanChoice == "scissors") {
     if (computerChoice == "paper") {
-      console.log(
-        `You win! ${humanChoice.toUpperCase()} beats ${computerChoice.toUpperCase()}`,
-      );
-
       humanScore += 1;
       computerScore -= 1;
+       displayResult.textContent = `You win! ${humanChoice.toUpperCase()} beats ${computerChoice.toUpperCase()}`;
+      
+
+      
     } else if (computerChoice == "rock") {
-      console.log(
-        `You lose! ${computerChoice.toUpperCase()} beats ${humanChoice.toUpperCase()}`,
-      );
       humanScore -= 1;
       computerScore += 1;
+      
+      displayResult.textContent =  `You lose! ${computerChoice.toUpperCase()} beats ${humanChoice.toUpperCase()}`;
+      
+      
     } else {
-      console.log(`Its a Tie!`);
+      displayResult.textContent =`Its a Tie!`;
     }
   }
+
+
+  if(humanScore < 0){
+    humanScore = 0;
+  }
+  else if(computerScore <0){
+    computerScore = 0;
+  }
+
+  if(humanScore == 5){
+    document.querySelector('body').removeChild(humanScoreDisplay);
+    document.querySelector('body').removeChild(computerScoreDisplay);
+    resultDisplay.textContent = `YOU WON THE GAME\n Your Score : ${humanScore} \n Computer Score : ${computerScore}`;
+
+  }else if(computerScore == 5){
+    document.querySelector('body').removeChild(humanScoreDisplay);
+    document.querySelector('body').removeChild(computerScoreDisplay);
+    resultDisplay.textContent = `YOU LOSE THE GAME\n Your Score : ${humanScore} \n Computer Score : ${computerScore}`;
+  }
+  else{
+    document.querySelector('body').appendChild(humanScoreDisplay);
+    document.querySelector('body').appendChild(computerScoreDisplay);
+  }
+  
+  humanScoreDisplay.textContent = `YOUR SCORE : ${humanScore}`
+computerScoreDisplay.textContent = `COMPUTER SCORE : ${computerScore}`
+
+
+document.querySelector('body').appendChild(resultDisplay);
+
+
 }
 
 // function playGame() {
@@ -103,27 +137,37 @@ every time a button is clicked. (you can keep the console.logs for this step).
 const rockButton = document.querySelector('.rock');
 const paperButton = document.querySelector('.paper');
 const scissorsButton = document.querySelector('.scissors');
+const displayResult = document.createElement('div');
+const humanScoreDisplay = document.createElement('div');
+
+const computerScoreDisplay = document.createElement('div');
 
 rockButton.addEventListener('click', (e) => {
-  console.log(e.target);
+   e.preventDefault();
+  
   playerSelection = e.target.textContent;
   playRound(playerSelection, getComputerChoice());
-  e.preventDefault();
+ document.querySelector('body').appendChild(displayResult);
 });
 
 paperButton.addEventListener('click', (e) => {
-  console.log(e.target);
+  e.preventDefault();
+ 
   playerSelection = e.target.textContent;
   playRound(playerSelection, getComputerChoice());
-  e.preventDefault();
+  document.querySelector('body').appendChild(displayResult);
 });
 
 scissorsButton.addEventListener('click', (e) => {
-  console.log(e.target);
+  e.preventDefault();
+  
   playerSelection = e.target.textContent;
   playRound(playerSelection, getComputerChoice());
-  e.preventDefault();
-});
-// TODO
+  document.querySelector('body').appendChild(displayResult);
 
+  
+});
+
+
+// TODO
 // Add a div for displaying results and change all of your console.logs into DOM methods.
